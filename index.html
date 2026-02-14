@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #f67280 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efecto de corazones flotantes */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            animation: float-hearts 8s infinite ease-in;
+            pointer-events: none;
+        }
+
+        @keyframes float-hearts {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 80px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 48px;
+            color: #e63946;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #btnSi {
+            background: linear-gradient(135deg, #ff6b9d, #ff1744);
+            color: white;
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(255, 23, 68, 0.4);
+        }
+
+        #btnNo {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            color: #2d3436;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #ffe5ec 100%);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.5s;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 36px;
+            color: #e63946;
+            margin-bottom: 30px;
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 3px dashed #ff6b9d;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: #888;
+            margin-top: 20px;
+        }
+
+        .photo-container img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 20px;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #ff6b9d, #ff1744);
+            color: white;
+            font-size: 20px;
+            padding: 15px 40px;
+        }
+
+        /* Corazones grandes decorativos */
+        .big-heart {
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .big-heart:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            color: #ff1744;
+            animation: heartbeat 2s infinite;
+        }
+
+        .big-heart:nth-child(2) {
+            bottom: 10%;
+            right: 10%;
+            color: #ff6b9d;
+            animation: heartbeat 2s infinite 0.5s;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones grandes decorativos -->
+    <div class="big-heart">❤️</div>
+    <div class="big-heart">❤️</div>
+
+    <!-- Audio -->
+    <audio id="loveMusic" src="music/love.mp3" preload="auto" loop></audio>
+    <audio id="miAmorMusic" src="music/mi-amor.mp3" preload="auto" loop></audio>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+        <div class="buttons-container">
+            <button id="btnSi">Sí ❤️</button>
+            <button id="btnNo">No</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Ya sabía que querías amor te amo ❤️</h2>
+            <div class="photo-container">
+                <span>Espacio para tu foto especial 📷</span>
+                <!-- Para agregar una foto, reemplaza el span con: -->
+                <!-- <img src="tu-foto.jpg" alt="Nuestra foto"> -->
+            </div>
+            <button class="close-modal" onclick="closeModal()">Cerrar ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createHearts() {
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 500);
+        }
+
+        // Función para mover el botón "No"
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        
+        function moveButton() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const buttonWidth = btnNo.offsetWidth;
+            const buttonHeight = btnNo.offsetHeight;
+            
+            // Obtener posición del contenedor
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Calcular nueva posición aleatoria
+            let newX = Math.random() * (windowWidth - buttonWidth - 100);
+            let newY = Math.random() * (windowHeight - buttonHeight - 100);
+            
+            // Asegurar que no esté dentro del contenedor principal
+            while (
+                newX > containerRect.left - 100 && 
+                newX < containerRect.right + 100 &&
+                newY > containerRect.top - 100 && 
+                newY < containerRect.bottom + 100
+            ) {
+                newX = Math.random() * (windowWidth - buttonWidth - 100);
+                newY = Math.random() * (windowHeight - buttonHeight - 100);
+            }
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = newX + 'px';
+            btnNo.style.top = newY + 'px';
+        }
+
+        // Eventos para el botón "No"
+        btnNo.addEventListener('mouseenter', moveButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Evento para el botón "Sí"
+        btnSi.addEventListener('click', () => {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'flex';
+            
+            // Pausar love.mp3 y reproducir mi-amor.mp3
+            const loveMusic = document.getElementById('loveMusic');
+            const miAmorMusic = document.getElementById('miAmorMusic');
+            loveMusic.pause();
+            miAmorMusic.play();
+        });
+
+        // Función para cerrar el modal
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+            // La música mi-amor.mp3 sigue sonando
+        }
+
+        // Cerrar modal al hacer click fuera de él
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+                // La música mi-amor.mp3 sigue sonando
+            }
+        }
+
+        // Iniciar creación de corazones
+        createHearts();
+        
+        // Reproducir love.mp3 al cargar la página o con el primer click
+        let musicStarted = false;
+        
+        function startMusic() {
+            if (!musicStarted) {
+                const loveMusic = document.getElementById('loveMusic');
+                loveMusic.play().then(() => {
+                    musicStarted = true;
+                }).catch(error => {
+                    console.log('No se pudo reproducir la música automáticamente');
+                });
+            }
+        }
+        
+        // Intentar reproducir al cargar
+        window.addEventListener('load', startMusic);
+        
+        // Si falla, reproducir con el primer click
+        document.body.addEventListener('click', startMusic, { once: true });
+        document.body.addEventListener('touchstart', startMusic, { once: true });
+    </script>
+</body>
+</html>
